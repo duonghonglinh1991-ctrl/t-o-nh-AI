@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Generator</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@1.0.0"
+        }
+      }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>AI Image Generator</h1>
+        <button id="history-btn">View History</button>
+    </header>
+    <main>
+        <form id="prompt-form">
+            <textarea id="prompt-input" name="prompt" rows="3" placeholder="Enter a prompt to generate or edit an image..." required></textarea>
+            
+            <div class="form-group">
+                <label for="image-upload-input">Source Image (for editing)</label>
+                <div id="image-upload-container">
+                    <div id="image-preview" class="hidden">
+                        <img id="preview-img" src="#" alt="Image preview" />
+                        <button type="button" id="remove-image-btn" title="Remove image">&times;</button>
+                    </div>
+                    <label for="image-upload-input" id="image-upload-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 12 12 7 7 12"></polyline><line x1="12" y1="7" x2="12" y2="21"></line></svg>
+                        <span>Upload an Image</span>
+                    </label>
+                    <input type="file" id="image-upload-input" accept="image/png, image/jpeg" class="hidden">
+                </div>
+            </div>
+            
+            <div class="form-group hidden" id="preserve-face-group">
+                <label class="checkbox-label" for="preserve-face-checkbox">
+                    <input type="checkbox" id="preserve-face-checkbox">
+                    <span>Preserve face from source image</span>
+                </label>
+            </div>
+
+            <div class="form-group" id="aspect-ratio-group">
+                <label for="aspect-ratio-select">Aspect Ratio</label>
+                <select id="aspect-ratio-select">
+                    <option value="1:1" selected>Square (1:1)</option>
+                    <option value="16:9">Widescreen (16:9)</option>
+                    <option value="9:16">Portrait (9:16)</option>
+                    <option value="4:3">Landscape (4:3)</option>
+                    <option value="3:4">Portrait (3:4)</option>
+                </select>
+            </div>
+            <div class="form-group" id="num-images-group">
+                <label for="num-images-slider">Number of Images</label>
+                <div class="slider-group">
+                    <input type="range" id="num-images-slider" min="1" max="8" value="4">
+                    <span id="num-images-value">4</span>
+                </div>
+            </div>
+            <div class="form-group" id="person-generation-group">
+                <label for="person-generation-select">Person Generation Policy</label>
+                <select id="person-generation-select">
+                    <option value="ALLOW_ADULT" selected>Allow Adults</option>
+                    <option value="ALLOW_ALL">Allow All</option>
+                    <option value="DENY">Deny</option>
+                </select>
+            </div>
+            <button id="generate-btn" type="submit">Generate</button>
+        </form>
+        <div id="loader" class="hidden"></div>
+        <div id="image-gallery"></div>
+    </main>
+    <section id="history-section" class="hidden">
+      <h2>History</h2>
+      <div id="history-gallery"></div>
+    </section>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
